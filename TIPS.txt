@@ -1,0 +1,190 @@
+highlight your technical expertise, leadership skills, and ability to drive projects to success.
+
+This is [] associate with [Exela] as [ATL] with [13.5] years exp in designing, developing and delivering high quality software solutions.
+Talking about Technical Expertise experties in C# .Net.
+ - strong problems solving skills.
+ - Led teams of [X] engineers, mentoring junior developers and promoting best practices.
+ - Workd with closly with product manager and BA
+ - We are using Agile & AzureDevOps improving delivery speed and quality
+
+Improve Method in .Net
+
+My role as Technical lead at Exela. I have been extensively working with .Net Core for developing the full stack app. My exp over several projects where I utilized .Net core to build robust and scalable web apis.
+
+I have also familier with agile methodologies, which I have applied in my projects to ensure time delivery and adavpbilty to changes requirements.
+
+
+PERFORMANCE TIPS--------------------------------------------------------------
+
+1-- use async method
+    - use async/await to avoid thread pool
+	- use Task< based async method synchronous method.
+2-- use Proper Disposal
+    -- Use IDisposable for Unmanaged code
+    -- use "using" statement for short lived object
+
+3- Minimize Object allocation (Reuse Object, String builder for complex string, use ArrayPool<T> for large arrays 
+4- Use Cache Strategies
+
+API..
+6- Use Response Compression techniques
+		services.AddResponseCompression(options =>
+		{
+			options.Providers.Add<GzipCompressionProvider>();
+			options.EnableForHttps = true;
+		});
+7- Optimize JSON Serialization
+    Use System.Text.Json instead of Newtonsoft.Json for better performance
+	Configure serialization options
+	services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = null;
+        options.JsonSerializerOptions.IgnoreNullValues = true;
+    });
+8- Use Pagination for large data sets.
+	 var products = _repository.GetProducts()
+			.Skip((page - 1) * pageSize)
+			.Take(pageSize);
+	return Ok(products);
+3-- Use Monitoring tools like (MiniProfiler or Application INsights)	
+9- Optimize DB Query --
+
+TIPS--------------------------------------------------------------------
+1- Use SET NOCOUNT ON --> avoid sending DONE_IN_PROC message to client for Reduces network traffic
+2- Avoid use Select ***** use required coloums only (reduce I/O and network traffic)
+3- Use proper Indexing 
+4- use local variable if params have sniffing casue problems
+5- Avoid cursor if we can.
+6- Avoid subquery if we can
+7- Use NoLock with table (to avoid transaction isolation level of the table)
+8- Use Table varriable for small amount data sets
+9- use Output varriable for single values
+10- Track execution times, param values.
+11- Use Sql Profiler to track traffic use queries are running..
+12- Check the joins
+13- Use On in places where if we can.
+
+-- Maintenance 
+14- Avoid dynamic sql when possible.
+15- Use Table valued params instead of sending multi params.
+16- Use schema prefixes
+17- Breaking larege procedue into smaill one
+
+
+--SECUIRTY TIPS-------------------------------------------------
+Authentication & Authorization:
+- Use Strong authentication (by use OAuth 2.0, API keys, OpenID connect)
+- Use proper authorization --(Role base access control) or attribute based access control)
+- Never expose credetial in url or error meesge or logs.
+- Never provide tips what was wrong (like userid, password, role)
+- Use short-lived JWT tokens
+- Rotate keys and tokens regularly 
+
+DATA Protection:
+- Always use Https (TLS) to encrypt data in transit.
+- Sanitize all inputs ( prevent injection attacks)
+- Mask sensitive data in resposne.
+- Encrypt sensitive data before 
+
+--API Design
+	- Use Proper http methods
+	- Use rate limit to prevents 
+			( Brute force attacks  -> repeatedly attempting to guess login credentials or other sensitive information by using automated tools to send a large number of requests)
+			(Distributed Denial of Service (DDoS) attacks involve sending a massive number of requests to a system or service to overwhelm it, causing it to become unresponsive or unavailable.
+		How many types we will do...
+		1. IP-based rate limiting
+		2- Server-based rate limiting
+		3. Geography-based rate limiting.
+Validate all requests with strict schema validation
+Implement proper/carefully CORS
+Use API gateways -> additional security layers
+Add security headers (X-Content-Type-Options, X-Frame-Options)
+Log and monitor API activity for suspicious behavior (MixPanel, Google Analytics)
+
+
+-- SQL SECURITY
+	- Parameterized Queries 
+	- Stored Procedures
+	- Input Validation and Sanitization
+	- Don't expose DB errors to users
+
+
+
+APP-SEC: 
+Veracode is a cloud-based platform used for identifying and fixing security vulnerabilities in software applications. It offers a suite of security tools, including static analysis, dynamic analysis, and software composition analysis, that can be integrated into the software development lifecycle (SDLC). This helps organizations detect and remediate security issues before they become exploitable risks. 
+Static Analysis (SAST):
+   Veracode's SAST tools analyze the source code of applications to identify potential vulnerabilities, such as SQL injection, cross-site scripting, and buffer overflows. 
+Dynamic Analysis (DAST):
+	Veracode's DAST tools test running applications by interacting with them as a user would, simulating real-world attacks to identify vulnerabilities that SAST might miss. 
+Software Composition Analysis (SCA):
+	Veracode's SCA tools analyze the open-source components used in an application to identify vulnerabilities in third-party libraries. 
+Policy Management:
+	organizations to define and manage security policies, ensuring that all applications adhere to established security standards. 
+Reporting and Analytics:
+	comprehensive reporting and analytics, allowing organizations to track their security progress, identify trends, and make informed decisions about security investments. 	
+	
+	Working on comments.
+- SingleTon
+		 public sealed class Singleton
+		{
+			private static Singleton _instance = null;
+			private static readonly object _lock = new object();
+			
+			private Singleton() { }
+			
+			public static Singleton Instance
+			{
+				get
+				{
+					lock (_lock)
+					{
+						if (_instance == null)
+						{
+							_instance = new Singleton();
+						}
+						return _instance;
+					}
+				}
+			}
+		}
+		
+- Factory
+		public interface IProduct
+		{
+			string Operation();
+		}
+
+		public class ConcreteProductA : IProduct
+		{
+			public string Operation() => "Result of ConcreteProductA";
+		}
+
+		public abstract class Creator
+		{
+			public abstract IProduct FactoryMethod();
+			
+			public string SomeOperation()
+			{
+				var product = FactoryMethod();
+				return $"Creator: {product.Operation()}";
+			}
+		}
+
+		public class ConcreteCreatorA : Creator
+		{
+			public override IProduct FactoryMethod() => new ConcreteProductA();
+		}
+		
+- Repository
+- Disposable 
+
+-------- Micro Services:--------
+Its repacing monolytices API.
+Independently Deployable
+Independently scalable.
+No Bulky code
+reduce downtime.
+
+
+-We handle the API with message broker (yhere will log error and message)
